@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Return Finch · Returns & refunds</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><b>↩</b> Return Finch</div>
+      <span class="local">● &nbsp; Local workspace</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="art" aria-hidden="true">
+          <i></i><b></b><span>↶</span><em>✦</em>
+        </div>
+        <div class="label">RETURN OVERVIEW</div>
+        <h1 id="total">Loading…</h1>
+        <div id="summary" aria-live="polite"></div>
+      </section>
+      <div class="line">
+        <h2>My returns</h2>
+        <button id="add">＋ New return</button>
+      </div>
+      <nav aria-label="Return status"></nav>
+      <p role="alert" id="error"></p>
+      <section id="list" aria-live="polite">Loading returns…</section>
+    </main>
+    <dialog id="editor">
+      <form>
+        <div class="line">
+          <h2 id="title">New return</h2>
+          <button type="button" class="ghost" aria-label="Close" data-close>
+            ✕
+          </button>
+        </div>
+        <label
+          >Item<input
+            name="item"
+            required
+            maxlength="80"
+            placeholder="e.g. Blue jacket"
+        /></label>
+        <div class="pair">
+          <label>Store<input name="shop" required maxlength="60" /></label>
+          <label
+            >Expected refund ($)<input
+              type="number"
+              name="amount"
+              step=".01"
+              min=".01"
+              max="9999999.99"
+              required
+          /></label>
+        </div>
+        <div class="pair">
+          <label
+            >Return by<input
+              type="date"
+              name="deadline"
+              min="1900-01-01"
+              max="9999-12-31"
+              required
+          /></label>
+          <label
+            >Method<select name="method">
+              <option>Store</option>
+              <option>Mail</option>
+              <option>Pickup</option>
+            </select></label
+          >
+        </div>
+        <label
+          >Instructions or reference (optional)<textarea
+            name="note"
+            maxlength="240"
+            rows="2"
+          ></textarea>
+        </label>
+        <label
+          >Status<select name="stage">
+            <option>To return</option>
+            <option>Awaiting refund</option>
+            <option>Refunded</option>
+          </select></label
+        >
+        <div class="pair">
+          <label id="when"
+            >Returned on<input
+              type="date"
+              name="sent"
+              required
+              min="1900-01-01"
+              max="9999-12-31"
+          /></label>
+          <label id="actual"
+            >Received ($)<input
+              name="paid"
+              required
+              type="number"
+              step=".01"
+              min="0"
+              max="9999999.99"
+          /></label>
+        </div>
+        <p role="alert"></p>
+        <div class="line">
+          <button type="button" id="remove" class="ghost">Delete</button
+          ><button>Save return</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
